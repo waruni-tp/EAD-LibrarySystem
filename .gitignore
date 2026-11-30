@@ -1,0 +1,20 @@
+# Compiled files
+/build/
+/dist/
+*.class
+
+# NetBeans private configuration
+/nbproject/private/
+
+# IDE files
+/.netbeans/
+/.vscode/
+
+# Local and generated files
+queries.txt
+/.github/modernize/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
