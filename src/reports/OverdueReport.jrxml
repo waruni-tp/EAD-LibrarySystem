@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE jasperReport PUBLIC "-//JasperReports//DTD Report Design//EN" "http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
+<jasperReport name="OverdueReport" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20">
+	<parameter name="REPORT_TITLE" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["Library Overdue Books Report"]]></defaultValueExpression>
+	</parameter>
+	
+	<queryString>
+		<![CDATA[SELECT br.borrowId, br.bookId, br.memberId, br.borrowDate, br.dueDate, br.returnDate,
+       b.title as bookTitle, b.author as bookAuthor,
+       mr.fname as memberFirstName, mr.lname as memberLastName, mr.memberType,
+       DATEDIFF(CURDATE(), br.dueDate) as daysOverdue
+FROM borrow_records br
+LEFT JOIN books b ON br.bookId = b.bookId
+LEFT JOIN member_register mr ON br.memberId = mr.memberId
+WHERE br.returnDate IS NULL AND br.dueDate < CURDATE()
+ORDER BY br.borrowId ASC]]>
+	</queryString>
+	
+	<field name="borrowId" class="java.lang.Integer"/>
+	<field name="bookId" class="java.lang.Integer"/>
+	<field name="memberId" class="java.lang.Integer"/>
+	<field name="borrowDate" class="java.sql.Date"/>
+	<field name="dueDate" class="java.sql.Date"/>
+	<field name="returnDate" class="java.sql.Date"/>
+	<field name="bookTitle" class="java.lang.String"/>
+	<field name="bookAuthor" class="java.lang.String"/>
+	<field name="memberFirstName" class="java.lang.String"/>
+	<field name="memberLastName" class="java.lang.String"/>
+	<field name="memberType" class="java.lang.String"/>
+	<field name="daysOverdue" class="java.lang.Integer"/>
+	
+	<title>
+		<band height="110">
+			<!-- Header background rectangle -->
+			<rectangle>
+				<reportElement x="0" y="0" width="535" height="80" backcolor="#D32F2F"/>
+			</rectangle>
+			<!-- Title text field -->
+			<textField>
+				<reportElement x="20" y="15" width="495" height="40"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="24" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+			</textField>
+			<!-- Subtitle -->
+			<staticText>
+				<reportElement x="20" y="55" width="495" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="12" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Library Management System]]></text>
+			</staticText>
+			<!-- Spacing element -->
+			<staticText>
+				<reportElement x="0" y="80" width="535" height="30"/>
+				<textElement/>
+				<text><![CDATA[]]></text>
+			</staticText>
+		</band>
+	</title>
+	
+	<columnHeader>
+		<band height="20">
+			<rectangle>
+				<reportElement x="0" y="0" width="535" height="20" backcolor="#FFE0E0"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="0" width="35" height="20"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="35" y="0" width="85" height="20"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Member]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="120" y="0" width="120" height="20"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Book Title]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="240" y="0" width="80" height="20"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Author]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="320" y="0" width="70" height="20"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Borrow Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="0" width="70" height="20"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Due Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="460" y="0" width="75" height="20"/>
+				<textElement><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Days Overdue]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	
+	<detail>
+		<band height="20">
+			<textField>
+				<reportElement x="0" y="0" width="35" height="20"/>
+				<textElement><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{borrowId}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="35" y="0" width="85" height="20"/>
+				<textElement><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[($F{memberFirstName} != null ? $F{memberFirstName} : "") + " " + ($F{memberLastName} != null ? $F{memberLastName} : "")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="120" y="0" width="120" height="20"/>
+				<textElement><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{bookTitle} != null ? $F{bookTitle} : "N/A"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="240" y="0" width="80" height="20"/>
+				<textElement><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{bookAuthor} != null ? $F{bookAuthor} : "N/A"]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="320" y="0" width="70" height="20"/>
+				<textElement><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{borrowDate}]]></textFieldExpression>
+			</textField>
+			<textField pattern="dd/MM/yyyy">
+				<reportElement x="390" y="0" width="70" height="20"/>
+				<textElement><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="460" y="0" width="75" height="20" forecolor="#D32F2F"/>
+				<textElement><font size="9" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA[$F{daysOverdue} + " days"]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	
+	<pageFooter>
+		<band height="30">
+			<textField>
+				<reportElement x="0" y="10" width="535" height="20"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER} + " - Generated: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(new java.util.Date())]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
